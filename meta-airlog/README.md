@@ -4,7 +4,7 @@ AirLog is a self-hosted, embedded Linux application designed to monitor and disp
 
 Built as a learning journey into custom embedded Linux development with the **Yocto Project** and modern UI design with **Qt 6**.
 
-As for now only **scarthgap** is supported.
+As for now only **wrynose** is supported.
 
 ---
 
