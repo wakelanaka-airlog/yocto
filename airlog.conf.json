@@ -53,7 +53,7 @@
               "meta-qt6"
             ],
             "bb-layers-file-relative": ["meta-airlog", "meta-airlog-bsp"],
-            "oe-fragments": ["machine/raspberrypi4-64", "distro/airlog-os"]
+            "oe-fragments": ["machine/airlog-pi", "distro/airlog-os"]
         }
         ]
     },
