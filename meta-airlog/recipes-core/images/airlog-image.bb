@@ -1,4 +1,4 @@
-SUMMARY = "My custom image for the airlog project."
+SUMMARY = "Production image for the airlog project."
 
 LICENSE = "MIT"
 
@@ -13,4 +13,5 @@ IMAGE_INSTALL = " \
     airlog-pi-udev-rules \
     "
 
-EXTRA_IMAGE_FEATURES += "ssh-server-dropbear allow-empty-password empty-root-password allow-root-login"
+IMAGE_FEATURES += " ssh-server-dropbear allow-root-login"
+IMAGE_INSTALL:append = " airlog-ssh-keys"
