@@ -128,7 +128,11 @@ sudo bmaptool copy \
 Use the whole disk (`/dev/sdb`), not a partition. Check it twice: `bmaptool`
 overwrites the target without asking.
 
-The device boots straight into the app and is reachable as `airlog-pi.local`.
+The device boots straight into the app and is reachable as `airlog`. The
+hostname is set in `meta-airlog/recipes-core/base-files/base-files_%.bbappend`.
+`airlog-os` removes `zeroconf`, so there is no mDNS: `airlog-pi.local` and
+`airlog.local` don't resolve. `airlog` resolves only if your router's DNS
+knows the name; otherwise use the Pi's IP address.
 
 ## Development
 
@@ -139,9 +143,36 @@ Build the app from a local checkout instead of the pinned commit:
 ```bash
 devtool modify -n airlog ~/path/to/wakelanaka-airlog/dashboard
 devtool build airlog
-devtool deploy-target airlog root@airlog-pi.local
-ssh root@airlog-pi.local systemctl restart airlog
+devtool deploy-target airlog root@airlog
+ssh root@airlog systemctl restart airlog
 ```
+
+- `devtool build` builds the working tree as-is, uncommitted changes
+  included.
+- `deploy-target` only copies files. The running app keeps the old binary
+  until `systemctl restart airlog`. The original image files are kept in
+  `/.devtool/airlog.preserve`; `devtool undeploy-target airlog root@airlog`
+  puts them back.
+- If the project folder moves, check `devtool status`: the workspace still
+  points to the old path. Run `devtool reset airlog`, then `devtool modify`
+  again with the new path.
+
+#### Which build is running on the Pi?
+
+File dates on the device are no help: for reproducible builds, Yocto
+stamps packaged files 2011-04-05. Instead:
+
+```bash
+# on the Pi
+ls /.devtool/            # exists only after a devtool deploy-target
+md5sum /usr/bin/airlog
+
+# on the build host, in the build environment
+md5sum $(bitbake-getvar -r airlog --value D)/usr/bin/airlog
+```
+
+Same checksum: the Pi runs your latest `devtool build`. No `/.devtool/`: it
+runs the binary from the SD card image, built from the recipe's `SRCREV`.
 
 When done, push the dashboard changes and update the recipe's `SRCREV`:
 

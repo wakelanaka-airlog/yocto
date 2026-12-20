@@ -8,7 +8,7 @@ PV = "1.0"
 SRC_URI = "git://git@github.com/wakelanaka-airlog/dashboard.git;protocol=https;branch=main \
            file://airlog.service \
           "
-SRCREV = "2870e962326a4c363aafd89532abb51843daac30"
+SRCREV = "526cfdf9e29cc2fac1f6e0a539a703f409639bd1"
 
 inherit qt6-cmake systemd
 
